@@ -6,6 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: ls FarOS-v*.zip 2>/dev/null | sort -V | while read f; do unzip -o "$f"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
